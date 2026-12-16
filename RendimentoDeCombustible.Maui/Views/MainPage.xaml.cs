@@ -1,9 +1,9 @@
-namespace RendimentoDeCombustible.Maui.Views;
+namespace RendimientoDeCombustible.Maui.Views;
 
 public partial class MainPage : ContentPage
 {
-	public MainPage()
-	{
-		InitializeComponent();
-	}
+    public MainPage()
+    {
+        InitializeComponent();
+    }
 }

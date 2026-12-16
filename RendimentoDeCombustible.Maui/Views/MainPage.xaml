@@ -1,40 +1,54 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="RendimentoDeCombustible.Maui.Views.MainPage"
-             Title="MainPage">
+             xmlns:vm="clr-namespace:RendimientoDeCombustible.Maui.ViewModels"
+             x:Class="RendimientoDeCombustible.Maui.Views.MainPage"
+             
+             Title="Rendimiento de combustible">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
 
     <VerticalStackLayout Padding="20" Spacing="15">
 
         <Label Text="Rendimiento de Combustible"
-               FontSize="28" FontAttributes="Bold" />
+               FontSize="28"
+               FontAttributes="Bold" />
 
+       
         <Border Padding="10" Stroke="Gray" StrokeThickness="1">
             <Grid RowDefinitions="Auto,Auto"
                   ColumnDefinitions="Auto,*"
                   RowSpacing="8" ColumnSpacing="10">
 
-                <Label Grid.Row="0" Grid.Column="0" Text="Distancia recorrida:"
+                <Label Grid.Row="0" Grid.Column="0" Text="Distancia recorrida (km):"
                        VerticalOptions="Center" HorizontalOptions="End" />
-                <Entry Grid.Row="0" Grid.Column="1" Keyboard="Numeric" />
+                <Entry Grid.Row="0" Grid.Column="1" Keyboard="Numeric"
+                       Text="{Binding Distancia}" />
 
                 <Label Grid.Row="1" Grid.Column="0" Text="Litros consumidos:"
                        VerticalOptions="Center" HorizontalOptions="End" />
-                <Entry Grid.Row="1" Grid.Column="1" Keyboard="Numeric" />
+                <Entry Grid.Row="1" Grid.Column="1" Keyboard="Numeric"
+                       Text="{Binding Litros}" />
             </Grid>
         </Border>
 
+       
         <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
-            <Button Text="Calcular" />
-            <Button Text="Limpiar" />
+            <Button Text="Calcular" Command="{Binding CalcularCommand}" />
+            <Button Text="Limpiar" Command="{Binding LimpiarCommand}" />
         </HorizontalStackLayout>
 
+       
         <Border Padding="10" Stroke="Gray" StrokeThickness="1">
             <VerticalStackLayout Spacing="5">
-                <Label Text="Rendimiento en kilometros por litro:" />
-                <Label FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="Rendimiento (km por litro):" />
+                <Label FontAttributes="Bold" HorizontalOptions="Center"
+                       Text="{Binding Rendimiento}" />
 
-                <Label Text="Rendimiento en litros por cada 100 kilometros:" />
-                <Label FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="Consumo (litros por cada 100 km):" />
+                <Label FontAttributes="Bold" HorizontalOptions="Center"
+                       Text="{Binding Consumo}" />
             </VerticalStackLayout>
         </Border>
 
