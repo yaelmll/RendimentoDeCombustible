@@ -1,0 +1,11 @@
+<Shell
+    x:Class="RendimentoDeCombustible.Maui.AppShell"
+    xmlns:local="clr-namespace:RendimentoDeCombustible.Maui.Views"
+    Title="RendimentoDeCombustible.Maui">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
